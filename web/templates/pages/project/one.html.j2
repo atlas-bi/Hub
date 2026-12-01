@@ -1,6 +1,6 @@
 {% extends "layout.html.j2" %}
 
-{% from "sections/secret.html.j2" import secret %}
+{% from "sections/secret.html.j2" import secret, sensitive_params %}
 {% block crumbs %}
     <ul>
         <li>
@@ -136,11 +136,7 @@
     {% if p.params %}
         <div class="box">
             <h2 class="title is-2">Global Parameters</h2>
-            <pre class="box mb-0"><code>
-{%- for param in p.params -%}
-{{ param.key }}={% if param.sensitive == 1 %}{{ secret('project_param', param.id, 'value', plain=True) }}{% else %}{{ param.value|decrypt }}{% endif %}
-{%  endfor -%}
-        </code></pre>
+            {{ sensitive_params('project_param', p.params) }}
         </div>
     {% endif %}
     <div class="box">

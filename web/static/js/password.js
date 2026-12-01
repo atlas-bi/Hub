@@ -8,6 +8,8 @@
     } else if (e.target.closest('.em-secretCopy')) {
       e.preventDefault();
       copySecret(e.target.closest('.em-secret'));
+    } else if (e.target.closest('.em-paramToggle')) {
+      toggleParams(e.target.closest('.em-params'));
     }
   });
 
@@ -38,7 +40,7 @@
       return;
     }
     requestSecret(secret, 'reveal', function (value) {
-      secret.querySelector('.em-secretValue').textContent = value;
+      setCode(secret.querySelector('.em-secretValue'), value);
       secret.dataset.revealed = 'true';
       secret.querySelector('.em-secretShow').textContent = 'Hide';
       secret.hideTimer = window.setTimeout(function () {
@@ -60,9 +62,42 @@
 
   function hideSecret(secret) {
     window.clearTimeout(secret.hideTimer);
-    secret.querySelector('.em-secretValue').textContent = secret.dataset.masked;
+    setCode(secret.querySelector('.em-secretValue'), secret.dataset.masked);
     delete secret.dataset.revealed;
     secret.querySelector('.em-secretShow').textContent = 'Show';
+  }
+
+  function setCode(element, value) {
+    element.textContent = value;
+    if (window.Prism && element.className.indexOf('language-') !== -1) {
+      window.Prism.highlightElement(element);
+    }
+  }
+
+  function toggleParams(box) {
+    var code = box.querySelector('code');
+    if (box.dataset.revealed === 'true') {
+      window.clearTimeout(box.hideTimer);
+      setCode(code, box.dataset.masked);
+      delete box.dataset.revealed;
+      return;
+    }
+    box.dataset.masked = code.textContent;
+    box.querySelectorAll('.em-paramSecret').forEach(function (secret) {
+      requestSecret(secret, 'reveal', function (value) {
+        var lines = code.textContent.split('\n').map(function (line) {
+          return line === secret.dataset.key + '=*******'
+            ? secret.dataset.key + '=' + value
+            : line;
+        });
+        setCode(code, lines.join('\n'));
+      });
+    });
+    box.dataset.revealed = 'true';
+    box.hideTimer = window.setTimeout(function () {
+      setCode(code, box.dataset.masked);
+      delete box.dataset.revealed;
+    }, 30000);
   }
 
   function requestSecret(secret, action, done) {

@@ -16,7 +16,7 @@
                      data-src="{{ url_for('connection_bp.database_online', database_id=t.source_database_conn.id) }}">
                     <div class="loader"></div>
                 </div>
-                {{ secret('database', t.source_database_conn.id, 'connection_string', masked=t.source_database_conn.connection_string|decrypt|mask_connection_string, block=True) }}
+                {{ secret('database', t.source_database_conn.id, 'connection_string', masked=t.source_database_conn.connection_string|decrypt|mask_connection_string, block=True, lang='ini') }}
             </div>
         {% elif t.source_type_id == 3 and t.source_sftp_conn %}
             <!-- source SFTP -->
