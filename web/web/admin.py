@@ -72,7 +72,7 @@ def admin() -> str:
     return render_template("pages/admin.html.j2", title="Admin Area")
 
 
-@admin_bp.route("/admin/reschedule_tasks")
+@admin_bp.route("/admin/reschedule_tasks", methods=["POST"])
 @login_required
 def reschedule_tasks() -> Response:
     """Emtpy scheduler and re-add all enabled jobs."""
@@ -94,7 +94,7 @@ def reschedule_tasks() -> Response:
     return redirect(url_for("admin_bp.admin"))
 
 
-@admin_bp.route("/admin/reset_tasks")
+@admin_bp.route("/admin/reset_tasks", methods=["POST"])
 @login_required
 def reset_tasks() -> Response:
     """Reset all tasks to complete."""
@@ -109,7 +109,7 @@ def reset_tasks() -> Response:
     return redirect(url_for("admin_bp.admin"))
 
 
-@admin_bp.route("/admin/pause_scheduler")
+@admin_bp.route("/admin/pause_scheduler", methods=["POST"])
 @login_required
 def pause_scheduler() -> Response:
     """Stop all jobs from future runs."""
@@ -133,7 +133,7 @@ def pause_scheduler() -> Response:
     return redirect(url_for("admin_bp.admin"))
 
 
-@admin_bp.route("/admin/resume_scheduler")
+@admin_bp.route("/admin/resume_scheduler", methods=["POST"])
 @login_required
 def resume_scheduler() -> Response:
     """Resume all paused jobs."""
@@ -159,7 +159,7 @@ def resume_scheduler() -> Response:
     return redirect(url_for("admin_bp.admin"))
 
 
-@admin_bp.route("/admin/kill_scheduler")
+@admin_bp.route("/admin/kill_scheduler", methods=["POST"])
 @login_required
 def kill_scheduler() -> Response:
     """Kill the scheduler."""

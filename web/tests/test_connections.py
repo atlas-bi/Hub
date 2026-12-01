@@ -100,7 +100,7 @@ def test_new_connection(client_fixture: fixture) -> None:
     soup = BeautifulSoup(response.data, features="lxml")
     url = soup.find("a", attrs={"title": "Delete Connection"})["href"]
 
-    response = client_fixture.get(
+    response = client_fixture.post(
         url,
         follow_redirects=True,
     )
@@ -243,7 +243,7 @@ def test_delete_database_disables_referencing_tasks(client_fixture: fixture, mon
     scheduler_get = Mock()
     monkeypatch.setattr("web.web.connection.requests.get", scheduler_get)
 
-    client_fixture.get(
+    client_fixture.post(
         f"/connection/{database.connection_id}/database/{database.id}/delete",
         follow_redirects=True,
     )
@@ -404,7 +404,7 @@ def test_delete_connection_cleans_referencing_tasks(
 
     scheduler_delete = Mock()
     monkeypatch.setattr("web.web.connection.requests.get", scheduler_delete)
-    response = client_fixture.get(
+    response = client_fixture.post(
         f"/connection/{connection.id}/{endpoint}/{connector.id}/delete",
         follow_redirects=True,
     )
@@ -481,8 +481,8 @@ def test_new_sftp(client_fixture: fixture) -> None:
     assert data["port"] in response.get_data(as_text=True)
     assert data["path"] in response.get_data(as_text=True)
     assert data["username"] in response.get_data(as_text=True)
-    assert data["password"] in response.get_data(as_text=True)
-    assert data["ssh_key"] in response.get_data(as_text=True)
+    assert data["password"] not in response.get_data(as_text=True)
+    assert data["ssh_key"] not in response.get_data(as_text=True)
 
     # edit
     soup = BeautifulSoup(response.data, features="lxml")
@@ -514,8 +514,8 @@ def test_new_sftp(client_fixture: fixture) -> None:
     assert data["port"] in response.get_data(as_text=True)
     assert data["path"] in response.get_data(as_text=True)
     assert data["username"] in response.get_data(as_text=True)
-    assert data["password"] in response.get_data(as_text=True)
-    assert data["ssh_key"] in response.get_data(as_text=True)
+    assert data["password"] not in response.get_data(as_text=True)
+    assert data["ssh_key"] not in response.get_data(as_text=True)
 
     # delete
     soup = BeautifulSoup(response.data, features="lxml")
@@ -584,7 +584,7 @@ def test_new_ftp(client_fixture: fixture) -> None:
     assert data["address"] in response.get_data(as_text=True)
     assert data["path"] in response.get_data(as_text=True)
     assert data["username"] in response.get_data(as_text=True)
-    assert data["password"] in response.get_data(as_text=True)
+    assert data["password"] not in response.get_data(as_text=True)
 
     # edit
     soup = BeautifulSoup(response.data, features="lxml")
@@ -614,7 +614,7 @@ def test_new_ftp(client_fixture: fixture) -> None:
     assert data["address"] in response.get_data(as_text=True)
     assert data["path"] in response.get_data(as_text=True)
     assert data["username"] in response.get_data(as_text=True)
-    assert data["password"] in response.get_data(as_text=True)
+    assert data["password"] not in response.get_data(as_text=True)
 
     # delete
     soup = BeautifulSoup(response.data, features="lxml")
@@ -687,7 +687,7 @@ def test_new_smb(client_fixture: fixture) -> None:
     assert data["share_name"] in response.get_data(as_text=True)
     assert data["path"] in response.get_data(as_text=True)
     assert data["username"] in response.get_data(as_text=True)
-    assert data["password"] in response.get_data(as_text=True)
+    assert data["password"] not in response.get_data(as_text=True)
 
     # edit
     soup = BeautifulSoup(response.data, features="lxml")
@@ -720,7 +720,7 @@ def test_new_smb(client_fixture: fixture) -> None:
     assert data["share_name"] in response.get_data(as_text=True)
     assert data["path"] in response.get_data(as_text=True)
     assert data["username"] in response.get_data(as_text=True)
-    assert data["password"] in response.get_data(as_text=True)
+    assert data["password"] not in response.get_data(as_text=True)
 
     # delete
     soup = BeautifulSoup(response.data, features="lxml")
@@ -789,7 +789,7 @@ def test_new_ssh(client_fixture: fixture) -> None:
     assert data["address"] in response.get_data(as_text=True)
     assert data["port"] in response.get_data(as_text=True)
     assert data["username"] in response.get_data(as_text=True)
-    assert data["password"] in response.get_data(as_text=True)
+    assert data["password"] not in response.get_data(as_text=True)
 
     # edit
     soup = BeautifulSoup(response.data, features="lxml")
@@ -818,7 +818,7 @@ def test_new_ssh(client_fixture: fixture) -> None:
     assert data["address"] in response.get_data(as_text=True)
     assert data["port"] in response.get_data(as_text=True)
     assert data["username"] in response.get_data(as_text=True)
-    assert data["password"] in response.get_data(as_text=True)
+    assert data["password"] not in response.get_data(as_text=True)
 
     # delete
     soup = BeautifulSoup(response.data, features="lxml")
@@ -878,7 +878,7 @@ def test_new_gpg(client_fixture: fixture) -> None:
     )
 
     assert data["name"] in response.get_data(as_text=True)
-    assert data["key"] in response.get_data(as_text=True)
+    assert data["key"] not in response.get_data(as_text=True)
 
     # edit
     soup = BeautifulSoup(response.data, features="lxml")
@@ -898,7 +898,7 @@ def test_new_gpg(client_fixture: fixture) -> None:
     )
 
     assert data["name"] in response.get_data(as_text=True)
-    assert data["key"] in response.get_data(as_text=True)
+    assert data["key"] not in response.get_data(as_text=True)
 
     # delete
     soup = BeautifulSoup(response.data, features="lxml")

@@ -149,7 +149,6 @@ def one_task(task_id: int) -> Union[str, Response]:
             l_relative=(relative_to_now(task.last_run) if task.last_run else "Never"),
             title=task.name,
             language=("bash" if task.source_type_id == 6 else "sql"),
-            has_secrets=any(p.sensitive == 1 for p in task.params),
         )
 
     flash("Task does not exist.")
@@ -193,7 +192,7 @@ def task_get_source_code(task_id: int) -> str:
     )
 
 
-@task_bp.route("/task/<task_id>/refresh_cache")
+@task_bp.route("/task/<task_id>/refresh_cache", methods=["POST"])
 @login_required
 def refresh_cache(task_id: int) -> Response:
     """Get source code for a task."""

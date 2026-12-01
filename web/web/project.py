@@ -134,7 +134,6 @@ def one_project(project_id: int) -> Union[str, Response]:
         return render_template(
             "pages/project/one.html.j2",
             p=me,
-            has_secrets=any(p.sensitive == 1 for p in me.params),
             title=me.name,
             task=first_task,
             cron_desc=cron_desc,
@@ -310,7 +309,7 @@ def new_project() -> Union[Response, str]:
     return redirect(url_for("project_bp.one_project", project_id=me.id))
 
 
-@project_bp.route("/project/<project_id>/delete")
+@project_bp.route("/project/<project_id>/delete", methods=["POST"])
 @login_required
 def delete_project(project_id: int) -> Response:
     """Delete a project."""
@@ -365,7 +364,7 @@ def delete_project(project_id: int) -> Response:
     return redirect(url_for("project_bp.all_projects"))
 
 
-@project_bp.route("/project/<project_id>/disable")
+@project_bp.route("/project/<project_id>/disable", methods=["POST"])
 @login_required
 def disable_all_project_tasks(project_id: int) -> Response:
     """Disable all tasks in a project."""
@@ -374,7 +373,7 @@ def disable_all_project_tasks(project_id: int) -> Response:
     return redirect(url_for("project_bp.one_project", project_id=project_id))
 
 
-@project_bp.route("/project/<project_id>/duplicate")
+@project_bp.route("/project/<project_id>/duplicate", methods=["POST"])
 @login_required
 def duplicate_project(project_id: int) -> Response:
     """Duplicate a project."""
@@ -452,7 +451,7 @@ def duplicate_project(project_id: int) -> Response:
     return redirect(url_for("project_bp.all_projects"))
 
 
-@project_bp.route("/project/<project_id>/enable")
+@project_bp.route("/project/<project_id>/enable", methods=["POST"])
 @login_required
 def enable_all_project_tasks(project_id: int) -> Response:
     """Enable all tasks in a project."""
@@ -461,7 +460,7 @@ def enable_all_project_tasks(project_id: int) -> Response:
     return redirect(url_for("project_bp.one_project", project_id=project_id))
 
 
-@project_bp.route("/project/<project_id>/run")
+@project_bp.route("/project/<project_id>/run", methods=["POST"])
 @login_required
 def run_all_project_tasks(project_id: int) -> Response:
     """Run all tasks in a project."""
