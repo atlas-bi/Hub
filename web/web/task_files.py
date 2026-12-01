@@ -54,7 +54,7 @@ def filename_preview(task_id: int) -> str:
         return f'<span class="has-tooltip-arrow has-tooltip-right has-tooltip-multiline tag is-danger is-light" data-tooltip="{e}">Offline</span>'
 
 
-@task_files_bp.route("/task/<task_id>/file/<file_id>/sendSftp")
+@task_files_bp.route("/task/<task_id>/file/<file_id>/sendSftp", methods=["POST"])
 @login_required
 def one_task_file_send_sftp(task_id: int, file_id: int) -> Response:
     """Reload task SFTP output."""
@@ -86,7 +86,7 @@ def one_task_file_send_sftp(task_id: int, file_id: int) -> Response:
     return redirect(url_for("task_bp.one_task", task_id=task_id))
 
 
-@task_files_bp.route("/task/<task_id>/file/<file_id>/sendFtp")
+@task_files_bp.route("/task/<task_id>/file/<file_id>/sendFtp", methods=["POST"])
 @login_required
 def one_task_file_send_ftp(task_id: int, file_id: int) -> Response:
     """Reload task FTP output."""
@@ -118,7 +118,7 @@ def one_task_file_send_ftp(task_id: int, file_id: int) -> Response:
     return redirect(url_for("task_bp.one_task", task_id=task_id))
 
 
-@task_files_bp.route("/task/<task_id>/file/<file_id>/sendSmb")
+@task_files_bp.route("/task/<task_id>/file/<file_id>/sendSmb", methods=["POST"])
 @login_required
 def one_task_file_send_smb(task_id: int, file_id: int) -> Response:
     """Reload task SMB output."""
@@ -150,7 +150,7 @@ def one_task_file_send_smb(task_id: int, file_id: int) -> Response:
     return redirect(url_for("task_bp.one_task", task_id=task_id))
 
 
-@task_files_bp.route("/task/<task_id>/file/<file_id>/sendEmail")
+@task_files_bp.route("/task/<task_id>/file/<file_id>/sendEmail", methods=["POST"])
 @login_required
 def one_task_file_send_email(task_id: int, file_id: int) -> Response:
     """Resend task email output."""

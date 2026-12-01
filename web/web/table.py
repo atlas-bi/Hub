@@ -41,7 +41,7 @@ from web.model import (
 )
 
 _TASK_HREF_DQ = '<a  href="/task/'
-_TASK_HREF_SQ = "<a href='/task/"
+_TASK_POST_HREF_SQ = "<a data-method='post' href='/task/"
 
 table_bp = Blueprint("table_bp", __name__)
 
@@ -436,7 +436,7 @@ def connection_tasks(connection_id: int) -> Response:
                     if task["Last Run"] and isinstance(task["Last Run"], datetime.datetime)
                     else (task["Last Run"] if task["Last Run"] else "Never")
                 ),
-                "Run Now": "<a  href='/task/" + str(task["Task Id"]) + "/run'>Run Now</a>",
+                "Run Now": _TASK_POST_HREF_SQ + str(task["Task Id"]) + "/run'>Run Now</a>",
                 "Status": task["Status"] if task["Status"] else "None",
                 "Next Run": (
                     datetime.datetime.strftime(task["Next Run"], "%a, %b %-d, %Y %H:%M:%S")
@@ -624,13 +624,13 @@ def dash_tasks(task_type: str) -> Response:
                 ),
                 "Actions": (
                     (
-                        "<a  href='/task/"
+                        _TASK_POST_HREF_SQ
                         + str(task["Task Id"])
                         + "/run'>Run Now</a>&#8195;<span class='has-text-grey-light'>/</span>&#8195;"
                         if task_type != "active"
                         else ""
                     )
-                    + "<a  href='/task/"
+                    + _TASK_POST_HREF_SQ
                     + str(task["Task Id"])
                     + "/schedule'>Reschedule</a>"
                 ),
@@ -819,7 +819,7 @@ def project_all_tasks(project_id: int) -> Response:
             {
                 "Name": f'<div class="field has-addons">{enabled}{status_icon}<a  href="/task/{task["Task Id"]}">{task["Name"]}</a></div>',
                 "Last Run": (relative_to_now(task["Last Run"]) if task["Last Run"] else ""),
-                "Run Now": _TASK_HREF_SQ + str(task["Task Id"]) + "/run'>Run Now</a>",
+                "Run Now": _TASK_POST_HREF_SQ + str(task["Task Id"]) + "/run'>Run Now</a>",
                 "Next Run": (
                     datetime.datetime.strftime(task["Next Run"], "%m/%-d/%y %H:%M")
                     if task["Next Run"] and isinstance(task["Next Run"], datetime.datetime)
@@ -1159,7 +1159,7 @@ def one_task_files(task_id: int) -> Response:
                     "md5 Hash": my_file["md5 Hash"],
                     "Action": (
                         (
-                            _TASK_HREF_SQ
+                            _TASK_POST_HREF_SQ
                             + str(task_id)
                             + "/file/"
                             + str(my_file["File Id"])
@@ -1168,7 +1168,7 @@ def one_task_files(task_id: int) -> Response:
                             else ""
                         )
                         + (
-                            _TASK_HREF_SQ
+                            _TASK_POST_HREF_SQ
                             + str(task_id)
                             + "/file/"
                             + str(my_file["File Id"])
@@ -1177,7 +1177,7 @@ def one_task_files(task_id: int) -> Response:
                             else ""
                         )
                         + (
-                            _TASK_HREF_SQ
+                            _TASK_POST_HREF_SQ
                             + str(task_id)
                             + "/file/"
                             + str(my_file["File Id"])
@@ -1186,7 +1186,7 @@ def one_task_files(task_id: int) -> Response:
                             else ""
                         )
                         + (
-                            _TASK_HREF_SQ
+                            _TASK_POST_HREF_SQ
                             + str(task_id)
                             + "/file/"
                             + str(my_file["File Id"])

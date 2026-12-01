@@ -140,14 +140,14 @@ def test_scheduled_schedule_now(client_fixture: fixture) -> None:
 
 
 def test_orphaned_delete(client_fixture: fixture) -> None:
-    response = client_fixture.get("/dash/orphans/delete", follow_redirects=True)
+    response = client_fixture.post("/dash/orphans/delete", follow_redirects=True)
     assert response.status_code == 200
 
     assert "Failed to delete orphans. Scheduler offline." in response.get_data(as_text=True)
 
 
 def test_errored_run(client_fixture: fixture) -> None:
-    response = client_fixture.get("/dash/errored/run", follow_redirects=True)
+    response = client_fixture.post("/dash/errored/run", follow_redirects=True)
     assert response.status_code == 200
 
 
@@ -157,10 +157,10 @@ def test_active_run(client_fixture: fixture) -> None:
 
 
 def test_scheduled_run(client_fixture: fixture) -> None:
-    response = client_fixture.get("/dash/scheduled/run", follow_redirects=True)
+    response = client_fixture.post("/dash/scheduled/run", follow_redirects=True)
     assert response.status_code == 200
 
 
 def test_scheduled_disable(client_fixture: fixture) -> None:
-    response = client_fixture.get("/dash/scheduled/disable", follow_redirects=True)
+    response = client_fixture.post("/dash/scheduled/disable", follow_redirects=True)
     assert response.status_code == 200

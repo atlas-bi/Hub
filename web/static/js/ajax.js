@@ -55,7 +55,8 @@ ajaxContent();
       var q = new XMLHttpRequest(),
         target = e.target.closest('input[action]'),
         action = target.getAttribute('action');
-      q.open('get', action, true);
+      q.open('post', action, true);
+      q.setRequestHeader('X-CSRFToken', window.csrfToken());
       q.send();
 
       // change from enable to disable and vise versa

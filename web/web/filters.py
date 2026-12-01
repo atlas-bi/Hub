@@ -193,35 +193,6 @@ def clean_path(my_path: str) -> str:
     return my_path or ""
 
 
-@filters_bp.app_template_filter("database_pass")
-def database_pass(my_string: str) -> str:
-    """Hide password in connection strings."""
-    try:
-        if "PWD" in my_string:
-            my_pass = my_string.split("PWD=")[1]
-        elif "password" in my_string:
-            my_pass = my_string.split("password=")[1]
-        else:
-            my_pass = my_string.split("@", 1)[0].split(":", 1)[1]
-
-        return my_string.replace(
-            my_pass,
-            (
-                '<input type="password" class="em-inputPlain" disabled="true" value="'
-                + str(my_pass)
-                + '" style="width:'
-                + str(len(my_pass) * 6)
-                + 'px;cursor: text;"/>'
-                + '<a class="em-inputPlainCopy" title="copy password" data-value="'
-                + str(my_pass)
-                + '"><span class="icon is-small"><i class="fas fa-copy"></i></span></a>'
-            ),
-        )
-    # pylint: disable=broad-except
-    except BaseException:
-        return my_string
-
-
 @filters_bp.app_template_filter("filename")
 def filename(file_name: Optional[str], file_ext: Optional[str]) -> str:  # type: ignore[no-untyped-def]
     """Convert newlines to html tag."""

@@ -85,21 +85,6 @@
       );
     } else if (element.target.closest('button.new-remove-parameter')) {
       element.target.closest('.new-parameter').remove();
-    } else if (element.target.closest('button.show-params')) {
-      var prev = document.querySelector('.param-preview');
-      var real = document.querySelector('.param-real');
-
-      if (prev.classList.contains('is-hidden')) {
-        prev.classList.remove('is-hidden');
-      } else {
-        prev.classList.add('is-hidden');
-      }
-
-      if (real.classList.contains('is-hidden')) {
-        real.classList.remove('is-hidden');
-      } else {
-        real.classList.add('is-hidden');
-      }
     }
   });
 })();

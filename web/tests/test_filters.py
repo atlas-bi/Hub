@@ -145,15 +145,6 @@ def test_clean_path() -> None:
     assert clean_path("test/stuff/") == "test/stuff/"
 
 
-def test_database_pass() -> None:
-    from web.web.filters import database_pass
-
-    assert database_pass("PWD=asdf") is not None
-    assert database_pass("password=asdf") is not None
-    assert database_pass("mr_cool:secret@asdf") is not None
-    assert database_pass("mr_coolsecretasdf") is not None
-
-
 def test_filename() -> None:
     from web.web.filters import filename
 
