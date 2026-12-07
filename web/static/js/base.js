@@ -5,6 +5,33 @@ document.addEventListener('click', function (e) {
   }
 });
 
+window.csrfToken = function () {
+  var meta = document.querySelector('meta[name="csrf-token"]');
+  return meta ? meta.getAttribute('content') : '';
+};
+
+document.addEventListener('click', function (e) {
+  var link = e.target.closest('a[data-method="post"]');
+  if (!link || e.defaultPrevented) {
+    return;
+  }
+  e.preventDefault();
+  var message = link.dataset.confirm;
+  if (message && !window.confirm(message)) {
+    return;
+  }
+  var form = document.createElement('form');
+  form.method = 'post';
+  form.action = link.getAttribute('href');
+  var token = document.createElement('input');
+  token.type = 'hidden';
+  token.name = 'csrf_token';
+  token.value = window.csrfToken();
+  form.appendChild(token);
+  document.body.appendChild(form);
+  form.submit();
+});
+
 var debounce = function debounce(func, wait, immediate) {
   var timeout;
   return function () {

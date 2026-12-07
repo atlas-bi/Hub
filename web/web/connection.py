@@ -379,7 +379,7 @@ def new_connection() -> Response:
     return redirect(url_for(ONE_CONNECTION, connection_id=me.id))
 
 
-@connection_bp.route("/connection/<connection_id>/delete", methods=["GET"])
+@connection_bp.route("/connection/<connection_id>/delete", methods=["POST"])
 @login_required
 def delete_connection(connection_id: int) -> Response:
     """Delete a connection."""
@@ -421,7 +421,7 @@ def delete_connection(connection_id: int) -> Response:
     return redirect(url_for("connection_bp.all_connections"))
 
 
-@connection_bp.route("/connection/<connection_id>/sftp/<sftp_id>/delete", methods=["GET"])
+@connection_bp.route("/connection/<connection_id>/sftp/<sftp_id>/delete", methods=["POST"])
 @login_required
 def delete_connection_sftp(connection_id: int, sftp_id: int) -> Response:
     """Delete a SFTP connection."""
@@ -557,7 +557,7 @@ def new_connection_sftp(connection_id: int) -> Response:
     return redirect(url_for(ONE_CONNECTION, connection_id=connection_id))
 
 
-@connection_bp.route("/connection/<connection_id>/ssh/<ssh_id>/delete", methods=["GET"])
+@connection_bp.route("/connection/<connection_id>/ssh/<ssh_id>/delete", methods=["POST"])
 @login_required
 def delete_connection_ssh(connection_id: int, ssh_id: int) -> Response:
     """Delete a SSH connection."""
@@ -664,7 +664,7 @@ def edit_connection_ssh(connection_id: int, ssh_id: int) -> Response:
     return redirect(url_for(ONE_CONNECTION, connection_id=connection_id))
 
 
-@connection_bp.route("/connection/<connection_id>/smb/<smb_id>/delete", methods=["GET"])
+@connection_bp.route("/connection/<connection_id>/smb/<smb_id>/delete", methods=["POST"])
 @login_required
 def delete_connection_smb(connection_id: int, smb_id: int) -> Response:
     """Delete a SMB connection."""
@@ -777,7 +777,7 @@ def edit_connection_smb(connection_id: int, smb_id: int) -> Response:
     return redirect(url_for(ONE_CONNECTION, connection_id=connection_id))
 
 
-@connection_bp.route("/connection/<connection_id>/ftp/<ftp_id>/delete", methods=["GET"])
+@connection_bp.route("/connection/<connection_id>/ftp/<ftp_id>/delete", methods=["POST"])
 @login_required
 def delete_connection_ftp(connection_id: int, ftp_id: int) -> Response:
     """Delete a FPT connection."""
@@ -887,7 +887,7 @@ def edit_connection_ftp(connection_id: int, ftp_id: int) -> Response:
     return redirect(url_for(ONE_CONNECTION, connection_id=connection_id))
 
 
-@connection_bp.route("/connection/<connection_id>/gpg/<gpg_id>/delete", methods=["GET"])
+@connection_bp.route("/connection/<connection_id>/gpg/<gpg_id>/delete", methods=["POST"])
 @login_required
 def delete_connection_gpg(connection_id: int, gpg_id: int) -> Response:
     """Delete a GPG connection."""
@@ -989,7 +989,7 @@ def edit_connection_gpg(connection_id: int, gpg_id: int) -> Response:
     return redirect(url_for(ONE_CONNECTION, connection_id=connection_id))
 
 
-@connection_bp.route("/connection/<connection_id>/database/<database_id>/delete", methods=["GET"])
+@connection_bp.route("/connection/<connection_id>/database/<database_id>/delete", methods=["POST"])
 @login_required
 def delete_connection_database(connection_id: int, database_id: int) -> Response:
     """Delete a database connection."""

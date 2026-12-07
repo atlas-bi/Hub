@@ -245,7 +245,7 @@ def test_delete_project(client_fixture: fixture) -> None:
     p_id, t_id = create_demo_task(db.session)
 
     # delete project
-    page = client_fixture.get(
+    page = client_fixture.post(
         url_for("project_bp.delete_project", project_id=p_id), follow_redirects=True
     )
 
@@ -262,7 +262,7 @@ def test_delete_project(client_fixture: fixture) -> None:
 def test_enable_disable_project(client_fixture: fixture) -> None:
     p_id, t_id = create_demo_task(db.session)
 
-    page = client_fixture.get(
+    page = client_fixture.post(
         url_for("project_bp.enable_all_project_tasks", project_id=p_id),
         follow_redirects=True,
     )
@@ -280,7 +280,7 @@ def test_enable_disable_project(client_fixture: fixture) -> None:
     db.session.commit()
     assert Task.query.filter_by(id=t_id).first().enabled == 1
 
-    page = client_fixture.get(
+    page = client_fixture.post(
         url_for("project_bp.disable_all_project_tasks", project_id=p_id),
         follow_redirects=True,
     )
@@ -305,7 +305,7 @@ def test_run_all(client_fixture: fixture) -> None:
     assert Task.query.filter_by(id=t_id).first().enabled == 1
 
     # attempt to run
-    page = client_fixture.get(
+    page = client_fixture.post(
         url_for("project_bp.run_all_project_tasks", project_id=p_id),
         follow_redirects=True,
     )

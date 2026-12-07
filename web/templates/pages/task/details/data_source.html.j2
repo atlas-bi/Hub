@@ -1,3 +1,4 @@
+{% from "sections/secret.html.j2" import secret %}
 {% if t.source_type_id in [1,2,3,4,6] %}
     <div class="box">
         {% if t.source_type_id == 1 and t.source_database_conn %}
@@ -15,7 +16,7 @@
                      data-src="{{ url_for('connection_bp.database_online', database_id=t.source_database_conn.id) }}">
                     <div class="loader"></div>
                 </div>
-                <pre class="box"><code class="language-ini">{{ t.source_database_conn.connection_string|decrypt|database_pass }}</code></pre>
+                {{ secret('database', t.source_database_conn.id, 'connection_string', masked=t.source_database_conn.connection_string|decrypt|mask_connection_string, block=True, lang='ini') }}
             </div>
         {% elif t.source_type_id == 3 and t.source_sftp_conn %}
             <!-- source SFTP -->
