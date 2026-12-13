@@ -7,8 +7,8 @@
   "dependencies": {
     "@babel/core": "^8.0.0",
     "@babel/preset-env": "^8.0.0",
-    "@fontsource/inter": "5.3.0",
-    "@fontsource/rasa": "5.3.1",
+    "@fontsource/inter": "5.3.1",
+    "@fontsource/rasa": "5.3.2",
     "@rollup/plugin-babel": "^7.0.0",
     "@rollup/plugin-commonjs": "^29.0.0",
     "@rollup/plugin-json": "^6.0.0",
@@ -78,5 +78,5 @@
     "test:lint": "uv run tox -e lint",
     "test:node": "node --test test_table_sort.cjs"
   },
-  "version": "2.14.9"
+  "version": "2.14.10"
 }
