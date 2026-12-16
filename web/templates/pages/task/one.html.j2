@@ -66,10 +66,11 @@
             </a>
         </p>
         <p class="control">
-            <a class="button"
+            <a data-method="post"
+               class="button"
                title="Delete task"
                href="{{ url_for('task_controls_bp.delete_task', task_id=t.id) }}"
-               onclick="return confirm('Are you sure?')">
+               data-confirm="Are you sure?">
                 <span class="icon">
                     <i class="fas fa-trash"></i>
                 </span>
@@ -77,7 +78,8 @@
             </a>
         </p>
         <p class="control">
-            <a class="button"
+            <a data-method="post"
+               class="button"
                title="Run Task"
                href="{{ url_for('task_controls_bp.run_task', task_id=t.id) }}">
                 <span class="icon">
@@ -87,7 +89,8 @@
             </a>
         </p>
         <p class="control">
-            <a class="button"
+            <a data-method="post"
+               class="button"
                title="Reschedule Task"
                href="{{ url_for('task_controls_bp.schedule_task', task_id=t.id) }}">
                 <span class="icon">
@@ -97,7 +100,8 @@
             </a>
         </p>
         <p class="control">
-            <a class="button"
+            <a data-method="post"
+               class="button"
                title="Duplicate task"
                href="{{ url_for('task_controls_bp.duplicate_task', task_id=t.id) }}">
                 <span class="icon">
@@ -107,7 +111,8 @@
             </a>
         </p>
         <p class="control">
-            <a class="button"
+            <a data-method="post"
+               class="button"
                title="Duplicate task"
                href="{{ url_for('task_controls_bp.reset_task', task_id=t.id) }}">
                 <span class="icon">
@@ -117,7 +122,8 @@
             </a>
         </p>
         <p class="control">
-            <a class="button"
+            <a data-method="post"
+               class="button"
                title="End retry"
                href="{{ url_for('task_controls_bp.task_endretry', task_id=t.id) }}">
                 <span class="icon">

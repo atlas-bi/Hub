@@ -20,7 +20,8 @@
                 </p>
                 {% if cache_enabled %}
                     <p class="control">
-                        <a class="button"
+                        <a data-method="post"
+                           class="button"
                            title="download"
                            href="{{ url_for('task_bp.refresh_cache', task_id=task_id) }}">
                             <span class="icon">
