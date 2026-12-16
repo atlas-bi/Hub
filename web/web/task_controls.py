@@ -14,7 +14,7 @@ from web.web import submit_executor
 task_controls_bp = Blueprint("task_controls_bp", __name__)
 
 
-@task_controls_bp.route("/task/<task_id>/run")
+@task_controls_bp.route("/task/<task_id>/run", methods=["POST"])
 @login_required
 def run_task(task_id: int) -> Response:
     """Run a task."""
@@ -55,7 +55,7 @@ def run_task(task_id: int) -> Response:
     return redirect(url_for("task_bp.all_tasks"))
 
 
-@task_controls_bp.route("/task/<task_id>/schedule")
+@task_controls_bp.route("/task/<task_id>/schedule", methods=["POST"])
 @login_required
 def schedule_task(task_id: int) -> Response:
     """Add a task to scheduler."""
@@ -66,7 +66,7 @@ def schedule_task(task_id: int) -> Response:
     return redirect(url_for("task_bp.one_task", task_id=task_id))
 
 
-@task_controls_bp.route("/task/<task_id>/enable")
+@task_controls_bp.route("/task/<task_id>/enable", methods=["POST"])
 @login_required
 def enable_task(task_id: int) -> str:
     """Enable a task."""
@@ -75,7 +75,7 @@ def enable_task(task_id: int) -> str:
     return "enabling task"
 
 
-@task_controls_bp.route("/task/<task_id>/disable")
+@task_controls_bp.route("/task/<task_id>/disable", methods=["POST"])
 @login_required
 def disable_task(task_id: int) -> str:
     """Disable a task."""
@@ -84,7 +84,7 @@ def disable_task(task_id: int) -> str:
     return "disabling task"
 
 
-@task_controls_bp.route("/task/<task_id>/duplicate")
+@task_controls_bp.route("/task/<task_id>/duplicate", methods=["POST"])
 @login_required
 def duplicate_task(task_id: int) -> Response:
     """Duplicate a task."""
@@ -168,7 +168,7 @@ def task_status(task_id: int) -> Response:
     return jsonify({})
 
 
-@task_controls_bp.route("/task/<task_id>/delete")
+@task_controls_bp.route("/task/<task_id>/delete", methods=["POST"])
 @login_required
 def delete_task(task_id: int) -> Response:
     """Delete a task."""
@@ -203,7 +203,7 @@ def delete_task(task_id: int) -> Response:
     return redirect(url_for("task_bp.all_tasks"))
 
 
-@task_controls_bp.route("/task/<task_id>/endretry")
+@task_controls_bp.route("/task/<task_id>/endretry", methods=["POST"])
 @login_required
 def task_endretry(task_id: int) -> Response:
     """Stop a task from performing the scheduled retry.
@@ -234,7 +234,7 @@ def task_endretry(task_id: int) -> Response:
     return redirect(url_for("task_bp.all_tasks"))
 
 
-@task_controls_bp.route("/task/<task_id>/reset")
+@task_controls_bp.route("/task/<task_id>/reset", methods=["POST"])
 @login_required
 def reset_task(task_id: int) -> Response:
     """Reset a task status to completed."""
