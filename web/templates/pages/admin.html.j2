@@ -10,7 +10,8 @@
         <h2 class="title is-2">App Tasks</h2>
         <div class="field has-addons">
             <p class="control">
-                <a class="button"
+                <a data-method="post"
+                   class="button"
                    title="Edit Project"
                    href="{{ url_for('admin_bp.reset_tasks') }}">
                     <span class="icon">
@@ -20,7 +21,8 @@
                 </a>
             </p>
             <p class="control">
-                <a class="button"
+                <a data-method="post"
+                   class="button"
                    href="{{ url_for('admin_bp.reschedule_tasks') }}"
                    title="resume all jobs">
                     <span class="icon">
@@ -40,7 +42,8 @@
             <div class="message-body">
                 <div class="field has-addons">
                     <p class="control">
-                        <a class="button"
+                        <a data-method="post"
+                           class="button"
                            href="{{ url_for('admin_bp.pause_scheduler') }}"
                            title="pause scheduler">
                             <span class="icon">
@@ -50,7 +53,8 @@
                         </a>
                     </p>
                     <p class="control">
-                        <a class="button"
+                        <a data-method="post"
+                           class="button"
                            href="{{ url_for('admin_bp.resume_scheduler') }}"
                            title="resume scheduler">
                             <span class="icon">
@@ -60,10 +64,11 @@
                         </a>
                     </p>
                     <p class="control">
-                        <a class="button"
+                        <a data-method="post"
+                           class="button"
                            href="{{ url_for('admin_bp.kill_scheduler') }}"
                            title="kill scheduler"
-                           onclick="return confirm('Are you sure? Click Restart Web Service to start again.')">
+                           data-confirm="Are you sure? Click Restart Web Service to start again.">
                             <span class="icon">
                                 <i class="fas fa-ban"></i>
                             </span>
