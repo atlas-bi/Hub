@@ -3,7 +3,7 @@
     "dev"
   ],
   "bumpVersion": "patch",
-  "commitMessagePrefix": "chore(deps)",
+  "commitMessagePrefix": "fix(deps):",
   "extends": [
     "config:base",
     ":ignoreUnstable",
