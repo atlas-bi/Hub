@@ -68,8 +68,8 @@ def client_fixture() -> Generator:
         force_drop_database(db.engine.url, db.engine)
 
 
-def check_url(client, url: str, flash: bool = False) -> str:  # type: ignore[no-untyped-def]
-    page = client.get(url, follow_redirects=True)
+def check_url(client, url: str, flash: bool = False, method: str = "get") -> str:  # type: ignore[no-untyped-def]
+    page = getattr(client, method)(url, follow_redirects=True)
     assert page.status_code == 200
     if flash:
         # print(page.get_data(as_text=True))

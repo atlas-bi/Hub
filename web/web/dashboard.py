@@ -215,7 +215,7 @@ def active_schedule() -> str:
         return ""
 
 
-@dashboard_bp.route("/dash/orphans/delete")
+@dashboard_bp.route("/dash/orphans/delete", methods=["POST"])
 @login_required
 def dash_orphans_delete() -> Response:
     """Button to delete any jobs without a linked tasks."""
@@ -235,7 +235,7 @@ def dash_orphans_delete() -> Response:
     return redirect(url_for("dashboard_bp.dash"))
 
 
-@dashboard_bp.route("/dash/errored/run")
+@dashboard_bp.route("/dash/errored/run", methods=["POST"])
 @login_required
 def dash_errored_run() -> Response:
     """Button to run all errored tasks."""
@@ -244,7 +244,7 @@ def dash_errored_run() -> Response:
     return redirect(url_for("dashboard_bp.dash"))
 
 
-@dashboard_bp.route("/dash/scheduled/run")
+@dashboard_bp.route("/dash/scheduled/run", methods=["POST"])
 @login_required
 def dash_scheduled_run() -> Response:
     """Button to run all scheduled tasks."""
@@ -253,7 +253,7 @@ def dash_scheduled_run() -> Response:
     return redirect(url_for("dashboard_bp.dash"))
 
 
-@dashboard_bp.route("/dash/scheduled/disable")
+@dashboard_bp.route("/dash/scheduled/disable", methods=["POST"])
 @login_required
 def dash_scheduled_disable() -> Response:
     """Button to disable all scheduled tasks."""
