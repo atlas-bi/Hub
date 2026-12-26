@@ -9,8 +9,21 @@
     {"name": "alpha", "prerelease": true},
     {"name": "dev", "prerelease": true}],
   "plugins": [
-    "@semantic-release/commit-analyzer",
-    "@semantic-release/release-notes-generator",
+    ["@semantic-release/commit-analyzer", {
+      "parserOpts": {
+        "headerPattern": "^(\\w+)(?:\\((.*)\\))?!?:? (.*)$",
+        "breakingHeaderPattern": "^(\\w+)(?:\\((.*)\\))?!: (.*)$"
+      },
+      "releaseRules": [
+        {"type": "chore", "scope": "deps", "release": "patch"}
+      ]
+    }],
+    ["@semantic-release/release-notes-generator", {
+      "parserOpts": {
+        "headerPattern": "^(\\w+)(?:\\((.*)\\))?!?:? (.*)$",
+        "breakingHeaderPattern": "^(\\w+)(?:\\((.*)\\))?!: (.*)$"
+      }
+    }],
     "@semantic-release/changelog",
     ["@semantic-release/npm", {
       "publish": "false"
