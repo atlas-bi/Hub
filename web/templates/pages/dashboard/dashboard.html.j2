@@ -28,7 +28,8 @@
         <div class="tab-cnt">
             <div class="tab-dta is-active" id="errored">
                 <div class="block">
-                    <a title="run all now"
+                    <a data-method="post"
+                       title="run all now"
                        href="{{ url_for('dashboard_bp.dash_errored_run') }}">
                         <span class="icon">
                             <i class="far fa-circle-play"></i>
@@ -51,7 +52,8 @@
             </div>
             <div class="tab-dta" id="scheduled">
                 <div class="block">
-                    <a title="run all now"
+                    <a data-method="post"
+                       title="run all now"
                        href="{{ url_for('dashboard_bp.dash_scheduled_run') }}">
                         <span class="icon">
                             <i class="far fa-circle-play"></i>
@@ -61,7 +63,8 @@
                     &#8195;
                     <span class="has-text-grey-light">/</span>
                     &#8195;
-                    <a title="disable all"
+                    <a data-method="post"
+                       title="disable all"
                        href="{{ url_for('dashboard_bp.dash_scheduled_disable') }}">
                         <span class="icon">
                             <i class="fas fa-toggle-off"></i>
@@ -77,7 +80,8 @@
             </div>
             <div class="tab-dta" id="orphaned">
                 <div class="block">
-                    <a title="delete all"
+                    <a data-method="post"
+                       title="delete all"
                        href="{{ url_for('dashboard_bp.dash_orphans_delete') }}">
                         <span class="icon">
                             <i class="fas fa-trash"></i>

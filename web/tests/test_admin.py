@@ -40,21 +40,21 @@ def test_get_installed_version_reads_project_version(tmp_path) -> None:
 
 
 def test_pause(client_fixture: fixture) -> None:
-    page = check_url(client_fixture, url_for("admin_bp.pause_scheduler"), True)
+    page = check_url(client_fixture, url_for("admin_bp.pause_scheduler"), True, method="post")
     assert "Failed to pause scheduler. Scheduler offline." in page
 
 
 def test_resume(client_fixture: fixture) -> None:
-    page = check_url(client_fixture, url_for("admin_bp.resume_scheduler"), True)
+    page = check_url(client_fixture, url_for("admin_bp.resume_scheduler"), True, method="post")
     assert "Failed to resume scheduler. Scheduler offline." in page
 
 
 def test_kill(client_fixture: fixture) -> None:
-    check_url(client_fixture, url_for("admin_bp.kill_scheduler"), True)
+    check_url(client_fixture, url_for("admin_bp.kill_scheduler"), True, method="post")
 
 
 def test_reload_jobs(client_fixture: fixture) -> None:
-    page = check_url(client_fixture, url_for("admin_bp.reschedule_tasks"), True)
+    page = check_url(client_fixture, url_for("admin_bp.reschedule_tasks"), True, method="post")
 
     assert "Failed to remove jobs from scheduler. Scheduler offline." in page
 
@@ -63,10 +63,10 @@ def test_reload_jobs(client_fixture: fixture) -> None:
     Task.query.get(t_id).enabled = 1
     db.session.commit()
 
-    page = check_url(client_fixture, url_for("admin_bp.reschedule_tasks"), True)
+    page = check_url(client_fixture, url_for("admin_bp.reschedule_tasks"), True, method="post")
 
     assert "Failed to remove jobs from scheduler. Scheduler offline." in page
 
 
 def test_reset_tasks(client_fixture: fixture) -> None:
-    check_url(client_fixture, url_for("admin_bp.reset_tasks"), True)
+    check_url(client_fixture, url_for("admin_bp.reset_tasks"), True, method="post")
